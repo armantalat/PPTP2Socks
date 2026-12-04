@@ -5,11 +5,13 @@
 
     <string name="state_stopped">Disconnected</string>
     <string name="state_connecting">Connecting…</string>
+    <string name="state_switching">Switching…</string>
     <string name="state_connected">Connected</string>
     <string name="state_error">Error</string>
 
     <string name="status_stopped">Ready to connect</string>
     <string name="status_connecting">Establishing PPTP tunnel…</string>
+    <string name="status_switching">Switching operating mode…</string>
     <string name="status_reconnecting">Disconnected, reconnecting…</string>
     <string name="status_connected_proxy">SOCKS5 on %1$s</string>
     <string name="status_connected_tun">System VPN • %1$s</string>
@@ -24,7 +26,7 @@
 
     <string name="ping_testing">Testing latency…</string>
     <string name="ping_ok">204 OK • %2$d ms</string>
-    <string name="ping_fail">Failed: %1$s</string>
+    <string name="ping_fail">-1 ms</string>
 
     <string name="label_mode">Operating Mode</string>
     <string name="mode_proxy">SOCKS5 Proxy (Chain)</string>

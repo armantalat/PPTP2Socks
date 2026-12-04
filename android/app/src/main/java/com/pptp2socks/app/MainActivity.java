@@ -21,6 +21,7 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.PopupMenu;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -41,6 +42,7 @@ import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
     private TextView tvStatus, tvStatusSub, tvUptime, tvRx, tvTx, tvPingResult, tvEmptyProfiles;
+    private ProgressBar progressStatus;
     private View layoutStats;
     private MaterialButton btnToggle, btnPing, btnCopyProxy, btnAddProfile;
     private MaterialButtonToggleGroup toggleMode;
@@ -83,6 +85,7 @@ public class MainActivity extends AppCompatActivity {
         setSupportActionBar(toolbar);
 
         tvStatus = findViewById(R.id.tvStatus);
+        progressStatus = findViewById(R.id.progressStatus);
         tvStatusSub = findViewById(R.id.tvStatusSub);
         tvUptime = findViewById(R.id.tvUptime);
         tvRx = findViewById(R.id.tvRx);
@@ -107,8 +110,10 @@ public class MainActivity extends AppCompatActivity {
             if (!newMode.equals(ProfileStore.getMode(this))) {
                 ProfileStore.setMode(this, newMode);
                 updateCopyButtonVisibility();
+                clearPing();
                 int st = ProxyService.getCurrentState();
-                if (st == ProxyService.STATE_CONNECTED || st == ProxyService.STATE_CONNECTING) {
+                if (st == ProxyService.STATE_CONNECTED || st == ProxyService.STATE_CONNECTING || st == ProxyService.STATE_SWITCHING) {
+                    updateStatusUI(ProxyService.STATE_SWITCHING, getString(R.string.status_switching));
                     launchWithVpnCheck(true);
                 }
             }
@@ -120,7 +125,8 @@ public class MainActivity extends AppCompatActivity {
 
         btnToggle.setOnClickListener(v -> {
             int st = ProxyService.getCurrentState();
-            if (st == ProxyService.STATE_CONNECTED || st == ProxyService.STATE_CONNECTING) {
+            clearPing();
+            if (st == ProxyService.STATE_CONNECTED || st == ProxyService.STATE_CONNECTING || st == ProxyService.STATE_SWITCHING) {
                 Intent i = new Intent(this, ProxyService.class);
                 i.setAction(ProxyService.ACTION_STOP);
                 startService(i);
@@ -130,7 +136,6 @@ public class MainActivity extends AppCompatActivity {
                     startActivity(new Intent(this, ProfileEditActivity.class));
                     return;
                 }
-                tvPingResult.setVisibility(View.GONE);
                 launchWithVpnCheck(false);
             }
         });
@@ -138,15 +143,20 @@ public class MainActivity extends AppCompatActivity {
         btnPing.setOnClickListener(v -> {
             tvPingResult.setVisibility(View.VISIBLE);
             tvPingResult.setText(R.string.ping_testing);
+            tvPingResult.setTextColor(Color.parseColor("#546E7A"));
             btnPing.setEnabled(false);
             PingTester.testAsync(ProfileStore.getMode(this), ProfileStore.getActiveProfile(this), (ok, ms, code, err) -> {
                 runOnUiThread(() -> {
                     btnPing.setEnabled(true);
+                    if (ProxyService.getCurrentState() != ProxyService.STATE_CONNECTED) {
+                        clearPing();
+                        return;
+                    }
                     if (ok) {
                         tvPingResult.setText(getString(R.string.ping_ok, code, ms));
                         tvPingResult.setTextColor(Color.parseColor("#2E7D32"));
                     } else {
-                        tvPingResult.setText(getString(R.string.ping_fail, err));
+                        tvPingResult.setText(R.string.ping_fail);
                         tvPingResult.setTextColor(Color.parseColor("#C62828"));
                     }
                 });
@@ -241,37 +251,58 @@ public class MainActivity extends AppCompatActivity {
                 ProfileStore.MODE_PROXY.equals(ProfileStore.getMode(this)) ? View.VISIBLE : View.GONE);
     }
 
+    private void clearPing() {
+        tvPingResult.setText("");
+        tvPingResult.setVisibility(View.GONE);
+    }
+
     private void updateStatusUI(int state, String detail) {
         String sub = detail.isEmpty() ? getString(R.string.status_stopped) : detail;
         tvStatusSub.setText(sub);
         switch (state) {
             case ProxyService.STATE_CONNECTED:
+                progressStatus.setVisibility(View.GONE);
                 tvStatus.setText(R.string.state_connected);
                 tvStatus.setTextColor(Color.parseColor("#2E7D32"));
                 btnToggle.setText(R.string.action_stop);
                 layoutStats.setVisibility(View.VISIBLE);
                 btnPing.setEnabled(true);
                 break;
+            case ProxyService.STATE_SWITCHING:
+                progressStatus.setVisibility(View.VISIBLE);
+                tvStatus.setText(R.string.state_switching);
+                tvStatus.setTextColor(Color.parseColor("#1565C0"));
+                btnToggle.setText(R.string.action_stop);
+                layoutStats.setVisibility(View.GONE);
+                btnPing.setEnabled(false);
+                clearPing();
+                break;
             case ProxyService.STATE_CONNECTING:
+                progressStatus.setVisibility(View.VISIBLE);
                 tvStatus.setText(R.string.state_connecting);
                 tvStatus.setTextColor(Color.parseColor("#ED6C02"));
                 btnToggle.setText(R.string.action_stop);
                 layoutStats.setVisibility(View.VISIBLE);
                 btnPing.setEnabled(false);
+                clearPing();
                 break;
             case ProxyService.STATE_ERROR:
+                progressStatus.setVisibility(View.GONE);
                 tvStatus.setText(R.string.state_error);
                 tvStatus.setTextColor(Color.parseColor("#C62828"));
                 btnToggle.setText(R.string.action_start);
                 layoutStats.setVisibility(View.GONE);
                 btnPing.setEnabled(false);
+                clearPing();
                 break;
             default:
+                progressStatus.setVisibility(View.GONE);
                 tvStatus.setText(R.string.state_stopped);
                 tvStatus.setTextColor(Color.parseColor("#546E7A"));
                 btnToggle.setText(R.string.action_start);
                 layoutStats.setVisibility(View.GONE);
                 btnPing.setEnabled(false);
+                clearPing();
                 break;
         }
     }

@@ -5,11 +5,13 @@
 
     <string name="state_stopped">خاموش</string>
     <string name="state_connecting">در حال اتصال…</string>
+    <string name="state_switching">در حال تغییر حالت…</string>
     <string name="state_connected">متصل</string>
     <string name="state_error">خطا</string>
 
     <string name="status_stopped">آمادهٔ اتصال</string>
     <string name="status_connecting">در حال برقراری تونل PPTP…</string>
+    <string name="status_switching">در حال سوییچ بین حالت‌ها…</string>
     <string name="status_reconnecting">قطع شد، در حال اتصال مجدد…</string>
     <string name="status_connected_proxy">پراکسی SOCKS5 روی %1$s</string>
     <string name="status_connected_tun">VPN کل سیستم • %1$s</string>
@@ -24,7 +26,7 @@
 
     <string name="ping_testing">در حال تست پینگ…</string>
     <string name="ping_ok">متصل (204) • %2$d ms</string>
-    <string name="ping_fail">ناموفق: %1$s</string>
+    <string name="ping_fail">-1 ms</string>
 
     <string name="label_mode">حالت کاری</string>
     <string name="mode_proxy">پراکسی SOCKS5 (چِین)</string>

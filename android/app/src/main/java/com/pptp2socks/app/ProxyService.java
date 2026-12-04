@@ -45,6 +45,7 @@ public class ProxyService extends VpnService {
     public static final int STATE_CONNECTING = 1;
     public static final int STATE_CONNECTED = 2;
     public static final int STATE_ERROR = 3;
+    public static final int STATE_SWITCHING = 4;
 
     private static final String CHANNEL_ID = "pptp2socks_channel";
     private static final int NOTIF_ID = 10870;
@@ -100,6 +101,7 @@ public class ProxyService extends VpnService {
     }
 
     private void restartProxy() {
+        updateState(STATE_SWITCHING, getString(R.string.status_switching), true);
         new Thread(() -> {
             restarting = true;
             stopping = true;
