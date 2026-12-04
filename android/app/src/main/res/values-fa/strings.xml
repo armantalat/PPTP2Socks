@@ -1,0 +1,64 @@
+<resources>
+    <string name="app_name">PPTP2Socks</string>
+    <string name="menu_logs">لاگ‌ها</string>
+    <string name="menu_lang">EN</string>
+
+    <string name="state_stopped">خاموش</string>
+    <string name="state_connecting">در حال اتصال…</string>
+    <string name="state_connected">متصل</string>
+    <string name="state_error">خطا</string>
+
+    <string name="status_stopped">آمادهٔ اتصال</string>
+    <string name="status_connecting">در حال برقراری تونل PPTP…</string>
+    <string name="status_reconnecting">قطع شد، در حال اتصال مجدد…</string>
+    <string name="status_connected_proxy">پراکسی SOCKS5 روی %1$s</string>
+    <string name="status_connected_tun">VPN کل سیستم • %1$s</string>
+
+    <string name="action_start">اتصال</string>
+    <string name="action_stop">توقف</string>
+    <string name="action_ping">تست پینگ</string>
+    <string name="action_copy">کپی</string>
+    <string name="action_clear">پاک کردن</string>
+    <string name="action_add">+ افزودن</string>
+    <string name="action_save">ذخیره پروفایل</string>
+
+    <string name="ping_testing">در حال تست پینگ…</string>
+    <string name="ping_ok">متصل (204) • %2$d ms</string>
+    <string name="ping_fail">ناموفق: %1$s</string>
+
+    <string name="label_mode">حالت کاری</string>
+    <string name="mode_proxy">پراکسی SOCKS5 (چِین)</string>
+    <string name="mode_tun">VPN کل سیستم (TUN)</string>
+    <string name="opt_auto_stop_wifi">توقف خودکار هنگام قطع وای‌فای</string>
+
+    <string name="label_profiles">پروفایل‌ها</string>
+    <string name="empty_profiles">هنوز پروفایلی نساخته‌اید. روی + افزودن بزنید.</string>
+    <string name="title_new_profile">پروفایل جدید</string>
+    <string name="title_edit_profile">ویرایش پروفایل</string>
+
+    <string name="menu_edit">ویرایش</string>
+    <string name="menu_duplicate">کپی</string>
+    <string name="menu_delete">حذف</string>
+
+    <string name="hint_profile_name">نام پروفایل (مثلاً دانشگاه / محل کار)</string>
+    <string name="hint_server">آدرس سرور PPTP (مثلاً vpn.example.com)</string>
+    <string name="hint_server_ip">IP سرور (اختیاری)</string>
+    <string name="hint_username">نام کاربری (Username)</string>
+    <string name="hint_password">رمز عبور (Password)</string>
+    <string name="hint_listen">آدرس پراکسی محلی (127.0.0.1:10870)</string>
+    <string name="hint_socks_user">یوزر پراکسی SOCKS5 (اختیاری)</string>
+    <string name="hint_socks_pass">رمز پراکسی SOCKS5 (اختیاری)</string>
+    <string name="hint_iface">اینترفیس شبکه (auto، wlan0 و…)</string>
+    <string name="hint_fwmark">Fwmark (auto)</string>
+    <string name="hint_mru">MRU (1400)</string>
+
+    <string name="copied_addr">کپی شد: %1$s</string>
+    <string name="copied_logs">لاگ‌ها کپی شدند</string>
+    <string name="err_no_profile">لطفاً ابتدا یک پروفایل بسازید</string>
+    <string name="err_missing_binary">باینری libpptp2socks.so پیدا نشد</string>
+    <string name="err_auth_failed">خطای نام کاربری یا رمز عبور</string>
+    <string name="err_exited">هسته متوقف شد (کد %1$d)</string>
+    <string name="err_vpn_denied">دسترسی VPN تایید نشد</string>
+    <string name="err_need_server">آدرس یا IP سرور را وارد کنید</string>
+    <string name="err_need_creds">نام کاربری و رمز عبور را وارد کنید</string>
+</resources>

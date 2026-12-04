@@ -1,0 +1,15 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer shield -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.16"
+        android:pathData="M54,20L27,31v22c0,17.2 11.5,33.2 27,37.8c15.5,-4.6 27,-20.6 27,-37.8V31L54,20z" />
+    <!-- Chain link icon inside -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34.5,54c0,-4.4 3.6,-8 8,-8h8v-4.5h-8c-6.9,0 -12.5,5.6 -12.5,12.5s5.6,12.5 12.5,12.5h8V62h-8C38.1,62 34.5,58.4 34.5,54zM44,56.5h20v-5H44V56.5zM65.5,41.5h-8V46h8c4.4,0 8,3.6 8,8s-3.6,8 -8,8h-8v4.5h8c6.9,0 12.5,-5.6 12.5,-12.5S72.4,41.5 65.5,41.5z" />
+</vector>

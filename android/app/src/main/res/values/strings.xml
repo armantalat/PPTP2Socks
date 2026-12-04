@@ -1,0 +1,64 @@
+<resources>
+    <string name="app_name">PPTP2Socks</string>
+    <string name="menu_logs">Logs</string>
+    <string name="menu_lang">FA</string>
+
+    <string name="state_stopped">Disconnected</string>
+    <string name="state_connecting">Connecting…</string>
+    <string name="state_connected">Connected</string>
+    <string name="state_error">Error</string>
+
+    <string name="status_stopped">Ready to connect</string>
+    <string name="status_connecting">Establishing PPTP tunnel…</string>
+    <string name="status_reconnecting">Disconnected, reconnecting…</string>
+    <string name="status_connected_proxy">SOCKS5 on %1$s</string>
+    <string name="status_connected_tun">System VPN • %1$s</string>
+
+    <string name="action_start">Connect</string>
+    <string name="action_stop">Disconnect</string>
+    <string name="action_ping">Ping</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_add">+ Add</string>
+    <string name="action_save">Save Profile</string>
+
+    <string name="ping_testing">Testing latency…</string>
+    <string name="ping_ok">204 OK • %2$d ms</string>
+    <string name="ping_fail">Failed: %1$s</string>
+
+    <string name="label_mode">Operating Mode</string>
+    <string name="mode_proxy">SOCKS5 Proxy (Chain)</string>
+    <string name="mode_tun">System VPN (TUN)</string>
+    <string name="opt_auto_stop_wifi">Auto-stop when Wi-Fi disconnects</string>
+
+    <string name="label_profiles">Profiles</string>
+    <string name="empty_profiles">No profiles yet. Tap + Add to create one.</string>
+    <string name="title_new_profile">New Profile</string>
+    <string name="title_edit_profile">Edit Profile</string>
+
+    <string name="menu_edit">Edit</string>
+    <string name="menu_duplicate">Duplicate</string>
+    <string name="menu_delete">Delete</string>
+
+    <string name="hint_profile_name">Profile Name (e.g. Campus / Office)</string>
+    <string name="hint_server">PPTP Server Hostname (e.g. vpn.example.com)</string>
+    <string name="hint_server_ip">Server IP (optional, overrides DNS)</string>
+    <string name="hint_username">Username</string>
+    <string name="hint_password">Password</string>
+    <string name="hint_listen">Local SOCKS5 Listen (127.0.0.1:10870)</string>
+    <string name="hint_socks_user">SOCKS5 Username (optional)</string>
+    <string name="hint_socks_pass">SOCKS5 Password (optional)</string>
+    <string name="hint_iface">Network Interface (auto, wlan0, etc.)</string>
+    <string name="hint_fwmark">Fwmark (auto)</string>
+    <string name="hint_mru">MRU (1400)</string>
+
+    <string name="copied_addr">Copied %1$s</string>
+    <string name="copied_logs">Logs copied</string>
+    <string name="err_no_profile">Please add a PPTP profile first</string>
+    <string name="err_missing_binary">Core binary libpptp2socks.so missing</string>
+    <string name="err_auth_failed">Authentication failed (check username/password)</string>
+    <string name="err_exited">Core exited (code %1$d)</string>
+    <string name="err_vpn_denied">VPN permission denied</string>
+    <string name="err_need_server">Enter server hostname or IP</string>
+    <string name="err_need_creds">Enter username and password</string>
+</resources>

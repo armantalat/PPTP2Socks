@@ -1,0 +1,14 @@
+{
+  "server": "vpn.example.com",
+  "server_ip": "",
+  "username": "",
+  "password": "",
+  "mode": "proxy",
+  "listen": "127.0.0.1:10870",
+  "socks_user": "",
+  "socks_pass": "",
+  "dns": ["1.1.1.1", "8.8.8.8"],
+  "interface": "auto",
+  "fwmark": "auto",
+  "mru": 1400
+}
